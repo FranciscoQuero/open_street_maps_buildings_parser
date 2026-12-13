@@ -39,10 +39,14 @@ class FindBuildingsUseCase(object):
                 self._map_elements.append(map_element)
 
     def _calculate_mean_coordinates(self, building, nodes_dictionary):
+        node_ids = building['nodes']
+        # Closed ways repeat the first node at the end; count it only once so the mean is not skewed.
+        if len(node_ids) > 1 and node_ids[0] == node_ids[-1]:
+            node_ids = node_ids[:-1]
+
         latitudes = []
         longitudes = []
-        for i in range(0, len(building['nodes'])):
-            node_id = building['nodes'][i]
+        for node_id in node_ids:
             node = nodes_dictionary[node_id]
             latitudes.append(node['lat'])
             longitudes.append(node['lon'])

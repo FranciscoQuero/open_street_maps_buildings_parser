@@ -17,7 +17,9 @@ def download_map(argv):
 
 
 def main():
-    if len(sys.argv) > 1:
+    if len(sys.argv) not in (1, 5):
+        sys.exit('Usage: python main.py [min_lat min_lon max_lat max_lon]')
+    if len(sys.argv) == 5:
         download_map(sys.argv)
 
     read_map_use_case = ReadMapFileUseCase()
@@ -34,4 +36,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-    print('Success! Social attractors were successfully identified. See the JSON file saved in this directory.')
+    print('Success! Buildings were identified and saved to buildings_info.json in this directory.')
